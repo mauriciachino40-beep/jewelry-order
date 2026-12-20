@@ -1294,18 +1294,17 @@
       // 价格：
       //   - 925 Sterling Silver + Moissanite (925 Silver / 925 Gold Plated, 2mm): $55
       //   - Silver Plated + Moissanite: 2mm $35 / 3mm $40
-      //   - Normal (5A CZ, 2mm): $22
       // =====================================================
       {
         id: 'tb1',
         name: 'Tennis Bracelet',
-        price: 22.00,
+        price: 35.00,
         image: './tb1.jpg',
         category: 'Tennis',
         variants: [
-          { name: 'Material', options: ['925 Sterling Silver + Moissanite', 'Silver Plated + Moissanite', 'Normal (5A CZ)'] },
-          { name: 'Color', options: ['925 Silver', '925 Gold Plated'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite': ['925 Silver', '925 Gold Plated'], 'Silver Plated + Moissanite': [], 'Normal (5A CZ)': [] } },
-          { name: 'Stone Size', options: ['2mm', '3mm'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite': ['2mm'], 'Silver Plated + Moissanite': ['2mm', '3mm'], 'Normal (5A CZ)': ['2mm'] } },
+          { name: 'Material', options: ['925 Sterling Silver + Moissanite', 'Silver Plated + Moissanite'] },
+          { name: 'Color', options: ['925 Silver', '925 Gold Plated'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite': ['925 Silver', '925 Gold Plated'], 'Silver Plated + Moissanite': [] } },
+          { name: 'Stone Size', options: ['2mm', '3mm'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite': ['2mm'], 'Silver Plated + Moissanite': ['2mm', '3mm'] } },
           { name: 'Size', options: ['5 inch', '5.5 inch', '6 inch', '6.5 inch', '7 inch', '7.5 inch'] }
         ],
         priceByVariants: [
@@ -1316,8 +1315,7 @@
           name: 'Material',
           pricing: {
             '925 Sterling Silver + Moissanite': 55.00,
-            'Silver Plated + Moissanite': 35.00,
-            'Normal (5A CZ)': 22.00
+            'Silver Plated + Moissanite': 35.00
           }
         }
       },
