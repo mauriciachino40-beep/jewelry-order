@@ -1315,18 +1315,38 @@
       },
 
       // =====================================================
-      // 💍 CLOVER RING (1 product)
+      // 💍 RING (2 products)
       // =====================================================
       {
         id: 'cring1',
         name: 'Clover Ring',
         price: 25.00,
         image: './cring1.jpg',
-        category: 'Clover Ring',
+        category: 'Ring',
         variants: [
           { name: 'Stone', options: ['Red', 'Black', 'White MOP', 'Grey MOP', 'Pink MOP', 'Malachite', 'Laser Cut', 'Tiger Eye', 'Darker Blue', 'Turquoise', 'All Diamonds'] },
           { name: 'Color', options: ['Yellow Gold', 'White Gold', 'Rose Gold'] },
           { name: 'Size', options: ['5', '6', '7', '8', '9'] }
+        ]
+      },
+      {
+        id: 'cring2',
+        name: 'Reversible Clover Ring',
+        price: 30.00,
+        image: './rev1.jpg',
+        category: 'Ring',
+        imageByVariant: {
+          name: 'Style',
+          images: {
+            'Grey MOP & Rose Gold': './rev1.jpg',
+            'Chalcedony & White Gold': './rev2.jpg',
+            'Carnelian & Rose Gold': './rev3.jpg',
+            'Blue Agate & Yellow Gold': './rev4.jpg'
+          }
+        },
+        variants: [
+          { name: 'Style', options: ['Grey MOP & Rose Gold', 'Chalcedony & White Gold', 'Carnelian & Rose Gold', 'Blue Agate & Yellow Gold'] },
+          { name: 'Size', options: ['6', '7', '8', '9'] }
         ]
       }
 
