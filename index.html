@@ -1291,8 +1291,10 @@
 
       // =====================================================
       // 💎 TENNIS (1 product)
-      // 价格按材质：925 + Moissanite $53.50 / Normal (5A CZ) $22
-      // 尺码用英寸（美国习惯），石头只有 2mm
+      // 价格：
+      //   - 925 Sterling Silver + Moissanite (925 Silver / 925 Gold Plated, 2mm): $55
+      //   - Silver Plated + Moissanite: 2mm $35 / 3mm $40
+      //   - Normal (5A CZ, 2mm): $22
       // =====================================================
       {
         id: 'tb1',
@@ -1301,14 +1303,20 @@
         image: './tb1.jpg',
         category: 'Tennis',
         variants: [
-          { name: 'Material', options: ['925 + Moissanite', 'Normal (5A CZ)'] },
-          { name: 'Size', options: ['5 inch', '5.5 inch', '6 inch', '6.5 inch', '7 inch', '7.5 inch'] },
-          { name: 'Stone Size', options: ['2mm'] }
+          { name: 'Material', options: ['925 Sterling Silver + Moissanite', 'Silver Plated + Moissanite', 'Normal (5A CZ)'] },
+          { name: 'Color', options: ['925 Silver', '925 Gold Plated'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite': ['925 Silver', '925 Gold Plated'], 'Silver Plated + Moissanite': [], 'Normal (5A CZ)': [] } },
+          { name: 'Stone Size', options: ['2mm', '3mm'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite': ['2mm'], 'Silver Plated + Moissanite': ['2mm', '3mm'], 'Normal (5A CZ)': ['2mm'] } },
+          { name: 'Size', options: ['5 inch', '5.5 inch', '6 inch', '6.5 inch', '7 inch', '7.5 inch'] }
+        ],
+        priceByVariants: [
+          { variants: { 'Material': 'Silver Plated + Moissanite', 'Stone Size': '2mm' }, price: 35.00 },
+          { variants: { 'Material': 'Silver Plated + Moissanite', 'Stone Size': '3mm' }, price: 40.00 }
         ],
         priceByVariant: {
           name: 'Material',
           pricing: {
-            '925 + Moissanite': 53.50,
+            '925 Sterling Silver + Moissanite': 55.00,
+            'Silver Plated + Moissanite': 35.00,
             'Normal (5A CZ)': 22.00
           }
         }
@@ -1387,9 +1395,15 @@
     //    比如产品 4 (5 Charms Bracelet) 的 QTY 只有 1-5
     const QTY_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-    // 🔧 根据变体选择获取实际价格（支持不同选项不同价格）
+    // 🔧 根据变体选择获取实际价格（支持单选项及多选项组合不同价格）
     function getEffectivePrice(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
+      if (product.priceByVariants) {
+        for (const rule of product.priceByVariants) {
+          const match = Object.entries(rule.variants).every(([k, v]) => selectedVariants[`${productId}-${k}`] === v);
+          if (match) return rule.price;
+        }
+      }
       if (!product.priceByVariant) return product.price;
       const variantName = product.priceByVariant.name;
       const key = `${productId}-${variantName}`;
