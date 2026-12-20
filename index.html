@@ -1348,6 +1348,37 @@
           { name: 'Style', options: ['Grey MOP & Rose Gold', 'Chalcedony & White Gold', 'Carnelian & Rose Gold', 'Blue Agate & Yellow Gold'] },
           { name: 'Size', options: ['6', '7', '8', '9'] }
         ]
+      },
+      {
+        id: 'lr1',
+        name: 'Love Ring',
+        price: 18.00,
+        image: './lr1.jpg',
+        category: 'Ring',
+        imageByVariant: {
+          name: 'Sparkles',
+          images: {
+            'Plain': './lr1-plain.jpg',
+            '3 Diamonds': './lr1-3d.jpg',
+            '6 Diamonds': './lr1-6d.jpg',
+            'Full Pavé': './lr1-pave.jpg'
+          }
+        },
+        variants: [
+          { name: 'Color', options: ['Yellow Gold', 'White Gold', 'Rose Gold'] },
+          { name: 'Width', options: ['Slim', 'Wide'] },
+          { name: 'Sparkles', options: ['Plain', '3 Diamonds', '6 Diamonds', 'Full Pavé'] },
+          { name: 'Size', options: ['5', '6', '7', '8', '9'] }
+        ],
+        priceByVariant: {
+          name: 'Sparkles',
+          pricing: {
+            'Plain': 18.00,
+            '3 Diamonds': 18.00,
+            '6 Diamonds': 18.00,
+            'Full Pavé': 20.00
+          }
+        }
       }
 
     ];
