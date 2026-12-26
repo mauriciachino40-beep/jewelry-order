@@ -1292,9 +1292,9 @@
       // =====================================================
       // 💎 TENNIS (1 product)
       // 价格：
-      //   - 925 Sterling Silver + Moissanite (Hidden Clasp) (925 Silver / 925 Gold Plated, 2mm): $55
+      //   - 925 Sterling Silver + Moissanite (Hidden Clasp) (925 Silver / 925 Gold Plated): 2mm $55 / 2.5mm $65 / 3mm $75 / 4mm $85
       //   - Silver Plated + Moissanite (Hidden Clasp): 2mm $35 / 3mm $40
-      //   - Normal Stone + Brass (2mm): $20
+      //   - Normal Stone + Brass (3mm): $20
       // =====================================================
       {
         id: 'tb1',
@@ -1305,10 +1305,14 @@
         variants: [
           { name: 'Material', options: ['925 Sterling Silver + Moissanite (Hidden Clasp)', 'Silver Plated + Moissanite (Hidden Clasp)', 'Normal Stone + Brass'] },
           { name: 'Color', options: ['925 Silver', '925 Gold Plated'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite (Hidden Clasp)': ['925 Silver', '925 Gold Plated'], 'Silver Plated + Moissanite (Hidden Clasp)': [], 'Normal Stone + Brass': [] } },
-          { name: 'Stone Size', options: ['2mm', '3mm'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite (Hidden Clasp)': ['2mm'], 'Silver Plated + Moissanite (Hidden Clasp)': ['2mm', '3mm'], 'Normal Stone + Brass': ['2mm'] } },
+          { name: 'Stone Size', options: ['2mm', '2.5mm', '3mm', '4mm'], dependsOn: 'Material', conditionalOptions: { '925 Sterling Silver + Moissanite (Hidden Clasp)': ['2mm', '2.5mm', '3mm', '4mm'], 'Silver Plated + Moissanite (Hidden Clasp)': ['2mm', '3mm'], 'Normal Stone + Brass': ['3mm'] } },
           { name: 'Size', options: ['5 inch', '5.5 inch', '6 inch', '6.5 inch', '7 inch', '7.5 inch'] }
         ],
         priceByVariants: [
+          { variants: { 'Material': '925 Sterling Silver + Moissanite (Hidden Clasp)', 'Stone Size': '2mm' }, price: 55.00 },
+          { variants: { 'Material': '925 Sterling Silver + Moissanite (Hidden Clasp)', 'Stone Size': '2.5mm' }, price: 65.00 },
+          { variants: { 'Material': '925 Sterling Silver + Moissanite (Hidden Clasp)', 'Stone Size': '3mm' }, price: 75.00 },
+          { variants: { 'Material': '925 Sterling Silver + Moissanite (Hidden Clasp)', 'Stone Size': '4mm' }, price: 85.00 },
           { variants: { 'Material': 'Silver Plated + Moissanite (Hidden Clasp)', 'Stone Size': '2mm' }, price: 35.00 },
           { variants: { 'Material': 'Silver Plated + Moissanite (Hidden Clasp)', 'Stone Size': '3mm' }, price: 40.00 }
         ],
